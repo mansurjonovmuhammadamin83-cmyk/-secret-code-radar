@@ -1,0 +1,47 @@
+name: Secret Code Radar
+
+on:
+
+  workflow_dispatch:
+
+jobs:
+
+  run-bot:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Get code
+
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+
+        uses: actions/setup-python@v5
+
+        with:
+
+          python-version: "3.11"
+
+      - name: Install requirements
+
+        run: pip install -r requirements.txt
+
+      - name: Start bot
+
+        env:
+
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+
+          TELETHON_SESSION: ${{ secrets.TELETHON_SESSION }}
+
+          TELEGRAM_CHANNELS: ${{ secrets.TELEGRAM_CHANNELS }}
+
+        run: python bot.py
